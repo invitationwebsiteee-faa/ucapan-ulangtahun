@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🌼</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="frame" id="frame">
+ <div class="viewport">
+  <!-- LATAR (langit + pohon): ikut kamera saat masuk taman, jadi selalu jadi background -->
+  <div class="scene" id="back">
+
+   <!-- 1. LANGIT SENJA + MATAHARI + BURUNG -->
+   <div class="layer l-sky">
+    <svg viewBox="-100 -1000 650 1800" preserveAspectRatio="none">
+     <defs>
+      <linearGradient id="gSky" x1="0" y1="-1000" x2="0" y2="800" gradientUnits="userSpaceOnUse">
+       <stop offset="0" stop-color="#b8606a"/><stop offset=".3" stop-color="#ec8e5e"/>
+       <stop offset=".58" stop-color="#ffc06f"/><stop offset=".75" stop-color="#ffe2a6"/><stop offset="1" stop-color="#ffd48a"/>
+      </linearGradient>
+      <radialGradient id="gSun"><stop offset="0" stop-color="#fffdf0"/><stop offset=".12" stop-color="#fff2c0"/>
+       <stop offset=".35" stop-color="#ffd27a" stop-opacity=".7"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
+      <linearGradient id="gRay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d0" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></linearGradient>
+     </defs>
+     <rect x="-100" y="-1000" width="650" height="1800" fill="url(#gSky)"/>
+     <g fill="#f7b38a" opacity=".55">
+      <ellipse cx="40" cy="-640" rx="170" ry="16"/><ellipse cx="380" cy="-560" rx="150" ry="12"/>
+      <ellipse cx="120" cy="-380" rx="190" ry="14"/><ellipse cx="420" cy="-300" rx="120" ry="10"/>
+     </g>
+     <g fill="#ffd9a8" opacity=".6"><ellipse cx="-20" cy="-180" rx="160" ry="10"/><ellipse cx="300" cy="-120" rx="140" ry="9"/></g>
+     <circle cx="330" cy="140" r="420" fill="url(#gSun)"/>
+     <g id="rays" transform="translate(330 140)" fill="url(#gRay)">
+      <animateTransform attributeName="transform" type="rotate" from="0 330 140" to="360 330 140" dur="120s" repeatCount="indefinite" additive="sum"/>
+     </g>
+     <circle cx="330" cy="140" r="42" fill="#fffbea"/>
+     <!-- burung -->
+     <g fill="none" stroke="#5a2a1c" stroke-width="2.4" stroke-linecap="round" id="birds"></g>
+    </svg>
+   </div>
+
+   <!-- 2. POHON JAUH (siluet, kena cahaya senja) -->
+   <div class="layer l-trees">
+    <svg viewBox="-100 -1000 650 1800" preserveAspectRatio="none">
+     <defs>
+      <linearGradient id="gHaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf8a" stop-opacity="0"/><stop offset="1" stop-color="#ffcf8a" stop-opacity=".9"/></linearGradient>
+     </defs>
+     <path d="M-100 700 L-100 40 Q-60 -20 0 10 Q30 -40 80 0 Q130 -10 150 60 Q200 90 180 170 Q230 220 190 300 Q220 380 170 440 Q190 520 140 560 L120 700Z" fill="#4a4120"/>
+     <path d="M-100 700 L-100 120 Q-40 80 20 110 Q70 90 100 150 Q150 170 140 260 Q170 330 120 400 L100 700Z" fill="#3a3418"/>
+     <path d="M150 60 Q200 90 180 170 Q230 220 190 300" stroke="#c98b3a" stroke-width="6" fill="none" opacity=".55"/>
+     <path d="M550 700 L550 160 Q500 120 460 170 Q430 150 400 210 Q360 230 380 300 Q340 340 370 410 Q340 470 380 520 L400 700Z" fill="#4a4120"/>
+     <path d="M550 700 L550 260 Q500 240 470 290 Q430 320 450 390 Q420 450 460 520 L470 700Z" fill="#3a3418"/>
+     <path d="M400 210 Q360 230 380 300 Q340 340 370 410" stroke="#e0a14a" stroke-width="6" fill="none" opacity=".6"/>
+     <g fill="#5a5228" opacity=".9">
+      <circle cx="40" cy="30" r="40"/><circle cx="110" cy="80" r="34"/><circle cx="470" cy="190" r="36"/><circle cx="420" cy="260" r="28"/>
+     </g>
+     <rect x="-100" y="430" width="650" height="270" fill="url(#gHaze)"/>
+    </svg>
+   </div>
+
+  </div>
+
+  <!-- DEPAN: pagar, foto sampul, gerbang, lalu taman galeri -->
+  <div class="scene" id="scene">
+
+   <!-- 3. PAGAR KAYU + SEMAK BUNGA -->
+   <div class="layer l-fence">
+    <svg viewBox="-100 -1000 650 1800" preserveAspectRatio="none">
+     <path d="M-100 560 Q225 520 550 560 L550 800 L-100 800Z" fill="#5e6a2a"/>
+     <g fill="#8a6b4a">
+      <rect x="-60" y="470" width="14" height="130"/><rect x="40" y="478" width="13" height="118"/><rect x="140" y="484" width="12" height="108"/>
+      <rect x="300" y="484" width="12" height="108"/><rect x="400" y="478" width="13" height="118"/><rect x="500" y="470" width="14" height="130"/>
+     </g>
+     <path d="M-100 505 Q225 480 550 505 L550 517 Q225 492 -100 517Z" fill="#a8865e"/>
+     <path d="M-100 545 Q225 520 550 545 L550 556 Q225 531 -100 556Z" fill="#a8865e"/>
+     <g fill="#3f5a22">
+      <ellipse cx="-30" cy="575" rx="90" ry="50"/><ellipse cx="90" cy="585" rx="80" ry="40"/>
+      <ellipse cx="360" cy="585" rx="80" ry="40"/><ellipse cx="480" cy="575" rx="90" ry="50"/>
+     </g>
+     <g id="fenceFlowers"></g>
+    </svg>
+   </div>
+
+   <!-- 4. FOTO DI TAMAN -->
+   <div class="layer l-photo">
+    <svg viewBox="-100 -1000 650 1800" preserveAspectRatio="none">
+     <defs><linearGradient id="gGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a8a35"/><stop offset="1" stop-color="#4b5a20"/></linearGradient></defs>
+     <path d="M-100 560 Q225 540 550 560 L550 800 L-100 800Z" fill="url(#gGrass)"/>
+     <path d="M200 552 L250 552 L320 800 L130 800Z" fill="#d6c3a0"/>
+     <g fill="#b9a47e"><ellipse cx="225" cy="580" rx="22" ry="6"/><ellipse cx="220" cy="625" rx="30" ry="8"/><ellipse cx="232" cy="680" rx="38" ry="10"/><ellipse cx="222" cy="750" rx="48" ry="12"/></g>
+     <g id="photoFlowers"></g>
+    </svg>
+    <div class="photo-frame">
+     <img class="pita" src="assets/img/pita.png" alt="">
+     <div class="photo" id="photo"><span>Foto di sini<br>(assets/foto/foto.jpg)</span></div>
+    </div>
+    <div id="fairies"></div>
+   </div>
+
+   <!-- 5. GERBANG TAMAN (paling dekat kamera) -->
+   <div class="layer l-gate" id="gate">
+    <svg viewBox="-100 -1000 650 1800" preserveAspectRatio="none">
+     <defs>
+      <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cdbb9b"/><stop offset=".5" stop-color="#ece0c6"/><stop offset="1" stop-color="#b9a581"/></linearGradient>
+     </defs>
+     <!-- tiang -->
+     <rect x="10" y="285" width="48" height="520" fill="url(#gWood)"/>
+     <rect x="392" y="285" width="48" height="520" fill="url(#gWood)"/>
+     <rect x="4" y="276" width="60" height="16" fill="#e8dcc0"/><rect x="386" y="276" width="60" height="16" fill="#e8dcc0"/>
+     <g fill="#6b5a45" opacity=".5"><circle cx="25" cy="380" r="3"/><circle cx="44" cy="460" r="2"/><circle cx="30" cy="560" r="4"/><circle cx="410" cy="420" r="3"/><circle cx="425" cy="520" r="2"/><circle cx="405" cy="620" r="4"/></g>
+     <!-- lengkungan -->
+     <path d="M34 292 Q225 100 416 292" stroke="#7a5436" stroke-width="14" fill="none" stroke-linecap="round"/>
+     <g id="archLeaves"></g>
+     <g id="archFlowers"></g>
+     <!-- semak bunga depan -->
+     <g fill="#2f4a1c"><ellipse cx="-20" cy="770" rx="140" ry="90"/><ellipse cx="470" cy="770" rx="140" ry="90"/></g>
+     <g id="frontFlowers"></g>
+    </svg>
+    <!-- pintu kecil (membuka saat kamera mendarat) -->
+    <div class="door left"><svg viewBox="0 0 168 170"><g fill="#e6d8bb" stroke="#a8916c" stroke-width="2">
+      <rect x="0" y="40" width="168" height="12"/><rect x="0" y="120" width="168" height="12"/>
+      <path d="M8 170 V30 L18 18 L28 30 V170Z"/><path d="M48 170 V24 L58 12 L68 24 V170Z"/><path d="M88 170 V18 L98 6 L108 18 V170Z"/><path d="M128 170 V14 L138 2 L148 14 V170Z"/></g></svg></div>
+    <div class="door right" id="doorR"><svg viewBox="0 0 168 170"><g fill="#e6d8bb" stroke="#a8916c" stroke-width="2">
+      <rect x="0" y="40" width="168" height="12"/><rect x="0" y="120" width="168" height="12"/>
+      <path d="M20 170 V14 L30 2 L40 14 V170Z"/><path d="M60 170 V18 L70 6 L80 18 V170Z"/><path d="M100 170 V24 L110 12 L120 24 V170Z"/><path d="M140 170 V30 L150 18 L160 30 V170Z"/></g></svg></div>
+   </div>
+
+   <!-- 6. TAMAN GALERI (diisi otomatis oleh JS dari CONFIG.foto & CONFIG.video) -->
+   <div class="floor" id="floor"></div>
+   <div id="garden"></div>
+
+  </div>
+ </div>
+
+ <!-- Efek cahaya + kupu-kupu + debu cahaya -->
+ <div class="overlay" id="overlay">
+  <div class="glow"></div>
+  <div id="dusts"></div>
+  <div class="butterfly b1"></div><div class="butterfly b2"></div><div class="butterfly b3"></div><div class="butterfly b4"></div><div class="butterfly b5"></div>
+  <div class="title"><div class="hb">Happy Birthday</div><div class="name" id="nameEl"></div></div>
+ </div>
+
+ <!-- Tombol -->
+ <div class="ui" id="ui">
+  <div class="start" id="start">
+   <p>Ada kejutan kecil buat kamu ✨</p>
+   <button class="btn" id="openBtn">Buka 🎁</button>
+  </div>
+  <div class="actions">
+   <button class="btn" id="letterBtn">Ucapan 💌</button>
+   <button class="btn" id="boothBtn">Photobooth 📸</button>
+   <button class="btn small" id="replayBtn" title="Putar ulang">↺</button>
+  </div>
+  <div class="nav" id="nav">
+   <button class="btn small" id="prevBtn">‹</button>
+   <div class="count" id="count">1 / 1</div>
+   <button class="btn small" id="nextBtn">›</button>
+  </div>
+
+  <!-- ====== PHOTOBOOTH ====== -->
+  <div class="booth" id="booth" data-step="menu">
+   <div class="booth-card">
+    <button class="booth-x" id="boothClose" aria-label="Tutup">×</button>
+    <h2>Photobooth</h2>
+    <p class="booth-sub">abadikan momen hari ini ✨</p>
+
+    <!-- 1. pilih bingkai & sumber foto -->
+    <div class="booth-step" data-step="menu">
+     <div class="booth-label">Pilih bingkai</div>
+     <div class="chips" id="layoutChips">
+      <button data-n="3" class="on">Strip 3 foto</button>
+      <button data-n="1">1 foto</button>
+     </div>
+     <div class="booth-label">Ambil foto dari</div>
+     <div class="booth-row">
+      <button class="btn" id="srcCam">📷 Kamera</button>
+      <button class="btn" id="srcGal">🖼️ Galeri</button>
+     </div>
+     <input type="file" id="galInput" accept="image/*" multiple hidden>
+     <p class="booth-err" id="boothErr"></p>
+    </div>
+
+    <!-- 2. kamera -->
+    <div class="booth-step" data-step="camera">
+     <div class="cam-box" id="camBox">
+      <video id="camVideo" playsinline muted autoplay></video>
+      <div class="count3" id="count3"></div>
+      <div class="flash" id="flash"></div>
+      <div class="shot-dots" id="shotDots"></div>
+     </div>
+     <div class="booth-row">
+      <button class="btn small" id="camBack" title="Kembali">‹</button>
+      <button class="btn" id="camShoot">Mulai 📸</button>
+      <button class="btn small" id="camFlip" title="Ganti kamera">🔄</button>
+     </div>
+    </div>
+
+    <!-- 3. hasil -->
+    <div class="booth-step" data-step="result">
+     <div class="res-box"><img id="resImg" alt="Hasil photobooth"></div>
+     <div class="chips" id="filterChips">
+      <button data-f="none" class="on">Asli</button>
+      <button data-f="senja">Senja</button>
+      <button data-f="bw">Hitam Putih</button>
+     </div>
+     <div class="booth-row">
+      <button class="btn small" id="resAgain" title="Foto ulang">↺</button>
+      <button class="btn" id="resSave">⬇️ Simpan</button>
+      <button class="btn" id="resShare">Bagikan</button>
+     </div>
+     <p class="booth-hint">Di HP: bisa juga tekan lama fotonya untuk menyimpan</p>
+    </div>
+   </div>
+  </div>
+  <div class="letter-wrap" id="letterWrap">
+   <div class="letter">
+    <h2>Happy Birthday!</h2>
+    <p id="msgEl"></p>
+    <p class="sign" id="signEl"></p>
+    <button class="btn" id="closeBtn">Tutup</button>
+   </div>
+  </div>
+ </div>
+
+ <!-- Musik (opsional): taruh file di assets/musik/musik.mp3 -->
+ <audio id="music" src="assets/musik/musik.mp3" loop preload="auto"></audio>
+</div>
+
+<script src="js/script.js"></script>
+<script src="js/photobooth.js"></script>
+</body>
+</html>
