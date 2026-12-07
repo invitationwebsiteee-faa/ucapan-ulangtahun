@@ -68,19 +68,11 @@ html, body { height: 100%; overflow: hidden; font-family: 'Cormorant Garamond', 
 .done .butterfly { opacity: 1; }
 .butterfly img { display: block; width: 100%; transform-origin: 70% 80%; animation: flap .28s ease-in-out infinite alternate; }
 @keyframes flap { from { transform: scaleY(1) rotate(0); } to { transform: scaleY(.4) rotate(6deg); } }
-/* jalur terbang: --f = 1 hadap kanan, -1 hadap kiri */
-.butterfly { transform: scaleX(var(--f, 1)); }
 .b1 { --w: 58px; animation: fly1 16s ease-in-out infinite; }
 .b2 { --w: 46px; animation: fly2 19s ease-in-out infinite; }
 .b3 { --w: 64px; animation: fly3 14s ease-in-out infinite; }
 .b4 { --w: 40px; animation: fly4 21s ease-in-out infinite; }
 .b5 { --w: 50px; animation: fly5 17s ease-in-out infinite; }
-@keyframes fly1 { 0%{left:-30px;top:620px;--f:1} 30%{left:150px;top:430px;--f:1} 31%{--f:-1} 55%{left:40px;top:300px;--f:-1} 56%{--f:1} 80%{left:180px;top:560px;--f:1} 81%{--f:-1} 100%{left:-30px;top:620px;--f:-1} }
-@keyframes fly2 { 0%{left:470px;top:400px;--f:-1} 35%{left:280px;top:600px;--f:-1} 36%{--f:1} 65%{left:390px;top:260px;--f:1} 66%{--f:-1} 100%{left:470px;top:400px;--f:-1} }
-@keyframes fly3 { 0%{left:200px;top:820px;--f:1} 30%{left:320px;top:500px;--f:1} 31%{--f:-1} 65%{left:120px;top:640px;--f:-1} 66%{--f:1} 100%{left:200px;top:820px;--f:1} }
-@keyframes fly4 { 0%{left:60px;top:200px;--f:1} 40%{left:360px;top:150px;--f:1} 41%{--f:-1} 100%{left:60px;top:200px;--f:-1} }
-@keyframes fly5 { 0%{left:400px;top:700px;--f:-1} 45%{left:60px;top:480px;--f:-1} 46%{--f:1} 100%{left:400px;top:700px;--f:1} }
-@property --f { syntax: '<number>'; inherits: false; initial-value: 1; }
 
 /* ====== Tombol & layar pembuka ====== */
 .ui { position: absolute; inset: 0; }
@@ -88,7 +80,7 @@ html, body { height: 100%; overflow: hidden; font-family: 'Cormorant Garamond', 
   gap: 18px; color: #fff; text-align: center; background: rgba(120,50,10,.12); transition: opacity .8s ease; }
 .start p { font-size: 24px; font-style: italic; text-shadow: 0 2px 12px rgba(120,40,0,.7); }
 .start.hide { opacity: 0; pointer-events: none; }
-.btn { pointer-events: auto; border: 0; border-radius: 999px; padding: 11px 26px; cursor: pointer;
+.btn { border: 0; border-radius: 999px; padding: 11px 26px; cursor: pointer;
   font-family: inherit; font-size: 18px; font-weight: 600; color: #6b2a0c;
   background: linear-gradient(#fff6e0, #ffd99a); box-shadow: 0 6px 20px rgba(120,40,0,.35); }
 .actions { position: absolute; bottom: 26px; left: 0; right: 0; display: flex; justify-content: center; gap: 10px;
@@ -100,7 +92,7 @@ html, body { height: 100%; overflow: hidden; font-family: 'Cormorant Garamond', 
 .letter-wrap { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(40,15,0,.45);
   opacity: 0; pointer-events: none; transition: opacity .6s ease; }
 .letter-wrap.show { opacity: 1; pointer-events: auto; }
-.letter { width: 360px; max-height: 620px; overflow: auto; padding: 32px 28px; border-radius: 14px;
+.letter { width: 360px; max-height: 640px; display: flex; flex-direction: column; padding: 28px 24px 20px; border-radius: 14px;
   background: linear-gradient(#fffaf0, #fbeed4); color: #5a2e14; box-shadow: 0 20px 50px rgba(0,0,0,.35);
   transform: translateY(30px) scale(.96); transition: transform .6s ease; }
 .letter-wrap.show .letter { transform: none; }
@@ -205,3 +197,63 @@ html, body { height: 100%; overflow: hidden; font-family: 'Cormorant Garamond', 
 
 .res-box { display: grid; place-items: center; }
 .res-box img { display: block; max-width: 100%; max-height: 460px; border-radius: 8px; box-shadow: 0 10px 26px rgba(90,30,0,.35); }
+
+/* ====== VIDEO ====== */
+.vid-poster { position: relative; display: grid; place-items: center; width: 240px; height: 324px; border: 0; border-radius: 8px; cursor: pointer;
+  background: #2a160c center / cover no-repeat; }
+.vid-poster .play { width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center; padding-left: 6px;
+  background: rgba(255,246,224,.9); color: #c2541c; font-size: 30px; box-shadow: 0 6px 20px rgba(0,0,0,.35);
+  animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.1); } }
+.vid-cta { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); opacity: 0; pointer-events: none !important;
+  transition: opacity .6s ease; animation: pulse2 1.6s ease-in-out infinite; }
+@keyframes pulse2 { 50% { transform: translateX(-50%) scale(1.06); } }
+.at-video .vid-cta { opacity: 1; pointer-events: auto !important; }
+.vid-modal { position: absolute; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  background: rgba(20,8,0,.9); opacity: 0; pointer-events: none; transition: opacity .4s ease; }
+.vid-modal.show { opacity: 1; pointer-events: auto; }
+.vid-modal video { width: 400px; max-height: 640px; border-radius: 12px; background: #000; box-shadow: 0 0 60px rgba(255,180,90,.35); }
+
+/* Tombol hanya bisa diketuk kalau wadahnya sedang tampil
+   (tombol yang tersembunyi tidak boleh menghalangi tombol lain) */
+.vid-modal:not(.show) *, .booth:not(.show) *, .letter-wrap:not(.show) *, .start.hide * { pointer-events: none !important; }
+
+/* Kartu ucapan: isi bisa di-scroll, tombol Tutup selalu kelihatan di bawah */
+.letter-body { overflow-y: auto; min-height: 0; padding-right: 4px; }
+.letter .btn { flex-shrink: 0; margin: 14px auto 0; }
+
+/* Isi ruang 3D tidak menangkap ketukan, kecuali cover video */
+.viewport, .viewport * { pointer-events: none; }
+.vid-poster { pointer-events: auto !important; }
+
+/* ====== PERFORMA (HP) ====== */
+.layer > img.lay { position: absolute; display: block; max-width: none; user-select: none; -webkit-user-drag: none; }
+
+
+/* burung */
+#birds { position: absolute; left: 0; top: 0; }
+.bird { position: absolute; animation: birdFly linear infinite; will-change: transform; }
+.bird svg { display: block; width: 100%; animation: birdFlap .5s ease-in-out infinite alternate; transform-origin: center; }
+@keyframes birdFly { from { transform: translate3d(0,0,0); } to { transform: translate3d(760px,-60px,0); } }
+@keyframes birdFlap { from { transform: scaleY(1); } to { transform: scaleY(-.6); } }
+
+/* lampu kecil: tanpa box-shadow (lebih ringan) */
+.fairy { width: 14px; height: 14px; box-shadow: none; background: radial-gradient(circle, #fffbe0 0 22%, rgba(255,214,120,.75) 35%, rgba(255,214,120,0) 70%); }
+
+/* debu cahaya: tanpa box-shadow */
+.dust { box-shadow: none !important; background: radial-gradient(circle, #fff6cf 0 30%, rgba(255,210,120,.6) 50%, rgba(255,210,120,0) 72%) !important;
+  width: 10px !important; height: 10px !important; will-change: transform, opacity; }
+
+/* penutup */
+.finale .ring { display: block; width: 332px; margin: 18px auto 0; }
+
+/* kupu-kupu: bergerak pakai transform (bukan left/top) & tanpa filter */
+.butterfly { left: 0 !important; top: 0 !important; filter: none !important; will-change: transform; }
+.butterfly img { will-change: transform; }
+.b1 { animation-name: f1 !important; } .b2 { animation-name: f2 !important; } .b3 { animation-name: f3 !important; }
+.b4 { animation-name: f4 !important; } .b5 { animation-name: f5 !important; }
+@keyframes f1 { 0%{transform:translate(-30px,620px) scaleX(1)} 30%{transform:translate(150px,430px) scaleX(1)} 31%{transform:translate(150px,430px) scaleX(-1)} 55%{transform:translate(40px,300px) scaleX(-1)} 56%{transform:translate(40px,300px) scaleX(1)} 80%{transform:translate(180px,560px) scaleX(1)} 81%{transform:translate(180px,560px) scaleX(-1)} 100%{transform:translate(-30px,620px) scaleX(-1)} }
+@keyframes f2 { 0%{transform:translate(470px,400px) scaleX(-1)} 35%{transform:translate(280px,600px) scaleX(-1)} 36%{transform:translate(280px,600px) scaleX(1)} 65%{transform:translate(390px,260px) scaleX(1)} 66%{transform:translate(390px,260px) scaleX(-1)} 100%{transform:translate(470px,400px) scaleX(-1)} }
+@keyframes f3 { 0%{transform:translate(200px,820px) scaleX(1)} 30%{transform:translate(320px,500px) scaleX(1)} 31%{transform:translate(320px,500px) scaleX(-1)} 65%{transform:translate(120px,640px) scaleX(-1)} 66%{transform:translate(120px,640px) scaleX(1)} 100%{transform:translate(200px,820px) scaleX(1)} }
+@keyframes f4 { 0%{transform:translate(60px,200px) scaleX(1)} 40%{transform:translate(360px,150px) scaleX(1)} 41%{transform:translate(360px,150px) scaleX(-1)} 100%{transform:translate(60px,200px) scaleX(-1)} }
+@keyframes f5 { 0%{transform:translate(400px,700px) scaleX(-1)} 45%{transform:translate(60px,480px) scaleX(-1)} 46%{transform:translate(60px,480px) scaleX(1)} 100%{transform:translate(400px,700px) scaleX(1)} }

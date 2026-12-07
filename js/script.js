@@ -34,6 +34,7 @@ Semangat bocilkuuu 💪`,
 
   // Video (muncul setelah semua foto). Kosongkan '' kalau tidak pakai video
   video: 'assets/video/video.mp4',
+  videoCover: 'assets/video/poster.jpg',   // gambar cover video di taman
   videoTeks: 'untuk Sari ♡',
 };
 
@@ -42,90 +43,35 @@ Semangat bocilkuuu 💪`,
    ========================================================= */
 const CAM = { duration: 5200, startY: 1600, startZ: 560 };
 
-/* ---------- bikin elemen dekorasi ---------- */
-const NS = 'http://www.w3.org/2000/svg';
+/* ---------- elemen dekorasi ----------
+   Pemandangan (langit, pohon, pagar, gerbang, semak) sudah berupa gambar
+   di assets/scene/ supaya ringan di HP. */
 const IMG = { bunga: 'assets/img/bunga.png', pita: 'assets/img/pita.png', kupu: 'assets/img/kupu.png' };
-function flower(x, y, r, rot = Math.round(Math.random() * 360)) {
-  const s = r * 2.3;
-  return `<image href="${IMG.bunga}" x="${x - s/2}" y="${y - s/2}" width="${s}" height="${s}" transform="rotate(${rot} ${x} ${y})"/>`;
-}
-function leaf(x, y, r, a, c = '#3d6b25') { return `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.42}" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`; }
 const $ = id => document.getElementById(id);
 const rnd = (a, b) => a + Math.random() * (b - a);
 
-// sinar matahari
-let rays = '';
-for (let i = 0; i < 16; i++) rays += `<path d="M-6 0 L6 0 L40 520 L-40 520Z" transform="rotate(${i*22.5})" opacity="${i%2 ? .5 : 1}"/>`;
-$('rays').innerHTML = rays;
-
-// burung (sayap mengepak, terbang melintas)
-let birds = '';
-[[-60,-520,1.6,22],[-10,-470,1.3,22],[40,-545,1.4,22],[-140,-300,1.7,30],[-90,-255,1.3,30],[-40,-320,1.2,30],[-180,-90,1.5,26],[-130,-60,1.2,26]].forEach(([x,y,s,d],i) => {
-  const begin = (i * 1.7).toFixed(1);
-  birds += `<g transform="translate(${x} ${y}) scale(${s})">
-    <animateTransform attributeName="transform" type="translate" from="${x} ${y}" to="${x+760} ${y-60}" dur="${d}s" begin="-${begin*3}s" repeatCount="indefinite"/>
-    <path d="M0 0 Q7 -8 14 0 Q21 -8 28 0"><animate attributeName="d" values="M0 0 Q7 -8 14 0 Q21 -8 28 0;M0 -2 Q7 5 14 0 Q21 5 28 -2;M0 0 Q7 -8 14 0 Q21 -8 28 0" dur="${(.5+i*.07).toFixed(2)}s" repeatCount="indefinite"/></path></g>`;
+// burung terbang melintas di langit (animasi ringan)
+const birdSvg = '<svg viewBox="0 0 28 10"><path d="M0 8 Q7 0 14 8 Q21 0 28 8" fill="none" stroke="#5a2a1c" stroke-width="2.4" stroke-linecap="round"/></svg>';
+[[-60,-520,1.6,22],[-10,-470,1.3,22],[40,-545,1.4,22],[-140,-300,1.7,30],[-90,-255,1.3,30],[-40,-320,1.2,30],[-180,-90,1.5,26],[-130,-60,1.2,26]].forEach(([x, y, s, d], i) => {
+  const bird = document.createElement('div');
+  bird.className = 'bird';
+  bird.style.cssText = `left:${x}px;top:${y}px;width:${28 * s}px;animation-duration:${d}s;animation-delay:-${(i * 5.1).toFixed(1)}s`;
+  bird.innerHTML = birdSvg;
+  bird.firstChild.style.animationDuration = (.5 + i * .07).toFixed(2) + 's';
+  $('birds').appendChild(bird);
 });
-$('birds').innerHTML = birds;
-
-// bunga di semak pagar
-let ff = '';
-[[-70,560,16],[-20,545,18],[30,570,15],[80,575,14],[120,590,12],[-50,600,15],[340,590,12],[380,575,14],[420,570,15],[470,545,18],[520,560,16],[490,600,15]]
-  .forEach(([x,y,r]) => ff += flower(x, y, r));
-$('fenceFlowers').innerHTML = ff;
-
-// bunga di bawah foto
-let pf = '';
-[[120,560,12],[150,575,14],[300,575,14],[330,560,12],[95,600,13],[355,600,13]].forEach(([x,y,r]) => pf += leaf(x-10,y+10,14,30) + flower(x,y,r));
-$('photoFlowers').innerHTML = pf;
 
 // lampu kecil di sekeliling bingkai foto
 const fairies = $('fairies');
 for (let i = 0; i <= 14; i++) {
-  const t = i / 14, ang = Math.PI * (1 - t);
+  const ang = Math.PI * (1 - i / 14);
   const d = document.createElement('div');
   d.className = 'fairy';
-  d.style.left = (225 + Math.cos(ang) * 112 - 3) + 'px';
-  d.style.top  = (397 - Math.sin(ang) * 112 - 3 + (t > .5 ? 0 : 0)) + 'px';
+  d.style.left = (225 + Math.cos(ang) * 112 - 7) + 'px';
+  d.style.top  = (397 - Math.sin(ang) * 112 - 7) + 'px';
   d.style.animationDelay = (i * .23) + 's';
   fairies.appendChild(d);
 }
-
-// daun + bunga di lengkungan gerbang — rapi & simetris
-const q = t => ({ x: (1-t)**2*34 + 2*(1-t)*t*225 + t*t*416, y: (1-t)**2*292 + 2*(1-t)*t*100 + t*t*292 });
-function evenPoints(n) {                       // titik berjarak sama di sepanjang lengkungan
-  const pts = []; let len = 0, prev = q(0); const tab = [{ t: 0, l: 0 }];
-  for (let i = 1; i <= 400; i++) { const p = q(i / 400); len += Math.hypot(p.x - prev.x, p.y - prev.y); tab.push({ t: i / 400, l: len }); prev = p; }
-  for (let k = 0; k < n; k++) {
-    const target = len * k / (n - 1); const e = tab.find(r => r.l >= target) || tab[tab.length - 1];
-    const p = q(e.t), p2 = q(Math.min(1, e.t + .01)), p1 = q(Math.max(0, e.t - .01));
-    pts.push({ x: p.x, y: p.y, ang: Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI });
-  }
-  return pts;
-}
-let al = '', af = '';
-const AN = 15, ap = evenPoints(AN * 2 - 1);     // titik genap = bunga, titik ganjil = daun
-ap.forEach((p, i) => {
-  if (i % 2) {
-    al += leaf(p.x, p.y - 9, 15, p.ang - 30) + leaf(p.x, p.y + 9, 15, p.ang + 30, '#4f8030');
-  } else {
-    const k = i / 2, big = k % 2 === 0;
-    af += flower(p.x, p.y, big ? 17 : 13, (k * 47) % 360);
-  }
-});
-// sulur di tiang: bunga & daun berselang, kiri-kanan simetris
-for (let k = 0, y = 330; y < 640; k++, y += 52) {
-  const off = k % 2 ? 9 : -9;
-  al += leaf(34 + off, y - 18, 12, off > 0 ? 40 : 140) + leaf(416 - off, y - 18, 12, off > 0 ? 140 : 40);
-  af += flower(34 - off * .6, y + 8, 11, (k * 61) % 360) + flower(416 + off * .6, y + 8, 11, (k * 61 + 30) % 360);
-}
-$('archLeaves').innerHTML = al; $('archFlowers').innerHTML = af;
-
-// bunga besar di depan (kiri & kanan bawah)
-let fr = '';
-[[-40,700,10],[60,720,-20],[0,780,40],[120,790,10],[400,720,30],[480,700,-10],[450,790,0],[330,795,20]].forEach(([x,y,a]) => fr += leaf(x, y, 30, a));
-[[-50,690,30],[20,720,26],[90,760,24],[-10,790,28],[40,800,18],[400,760,24],[470,690,30],[430,720,26],[500,780,28],[350,795,20]].forEach(([x,y,r]) => fr += flower(x, y, r));
-$('frontFlowers').innerHTML = fr;
 
 // kupu-kupu
 document.querySelectorAll('.butterfly').forEach((b, i) => {
@@ -134,7 +80,7 @@ document.querySelectorAll('.butterfly').forEach((b, i) => {
 
 // debu cahaya
 const dusts = $('dusts');
-for (let i = 0; i < 26; i++) {
+for (let i = 0; i < 14; i++) {
   const d = document.createElement('div');
   d.className = 'dust';
   d.style.left = rnd(10, 440) + 'px'; d.style.top = rnd(250, 780) + 'px';
@@ -183,34 +129,21 @@ CONFIG.foto.forEach((f, i) => {
   z -= GAP;
 });
 
-let videoEl = null;
+let videoEl = null;   // video diputar di layar penuh (di luar ruang 3D) supaya pasti jalan di HP
 if (CONFIG.video) {
-  const el = addItem(`<div class="vid-frame"><img class="pita" src="${IMG.pita}" alt=""><video playsinline controls preload="metadata"></video><div class="vid-label"></div></div><div class="stake"></div>`,
+  const el = addItem(`<div class="vid-frame"><img class="pita" src="${IMG.pita}" alt=""><button class="vid-poster" type="button" aria-label="Putar video"><span class="play">▶</span></button><div class="vid-label"></div></div><div class="stake"></div>`,
     262, 490, 0, z, 0, 'video');
   el.querySelector('.vid-label').textContent = CONFIG.videoTeks || '';
-  videoEl = el.querySelector('video');
-  videoEl.onerror = () => { const ph = document.createElement('div'); ph.className = 'vid-ph'; ph.innerHTML = 'Video di sini<br>(assets/video/video.mp4)'; videoEl.replaceWith(ph); videoEl = null; };
+  const poster = el.querySelector('.vid-poster');
+  if (CONFIG.videoCover) poster.style.backgroundImage = `url('${CONFIG.videoCover}')`;
+  poster.onclick = () => openVideo();
+  videoEl = $('vidPlayer');
   videoEl.src = CONFIG.video;
   z -= GAP;
 }
 
-// penutup — rangkaian bunga melengkung rapi di bawah nama
-let ring = '';
-const RN = 13;
-for (let i = 0; i < RN; i++) {
-  const a = Math.PI * (0.12 + 0.76 * i / (RN - 1));            // lengkung U simetris
-  const x = 180 - Math.cos(a) * 165, y = 10 + Math.sin(a) * 85;
-  const mid = 1 - Math.abs(i - (RN - 1) / 2) / ((RN - 1) / 2);  // 1 di tengah, 0 di ujung
-  const r = 11 + mid * 8;
-  const tang = (a * 180 / Math.PI) - 90 + 180;
-  if (i < RN - 1) {
-    const a2 = Math.PI * (0.12 + 0.76 * (i + .5) / (RN - 1));
-    const lx = 180 - Math.cos(a2) * 165, ly = 10 + Math.sin(a2) * 85;
-    ring += leaf(lx, ly - 7, 13, tang - 25) + leaf(lx, ly + 7, 13, tang + 25, '#4f8030');
-  }
-  ring += flower(x, y, r, (i * 53) % 360);
-}
-addItem(`<div class="finale"><div class="hb">Happy Birthday</div><div class="name"></div><svg viewBox="0 0 360 120">${ring}</svg></div>`,
+// penutup
+addItem(`<div class="finale"><div class="hb">Happy Birthday</div><div class="name"></div><img class="ring" src="assets/scene/ring.webp" alt=""></div>`,
   420, 420, 0, z, 0, 'end').querySelector('.name').textContent = CONFIG.namaLengkap || CONFIG.nama;
 const LAST_Z = z;
 
@@ -221,16 +154,12 @@ floor.style.height = floorLen + 'px';
 floor.style.transform = `translate3d(0, 0, -250px) rotateX(-90deg)`;
 
 // semak bunga di kiri-kanan jalan
-function bushSvg() {
-  let b = '<svg viewBox="0 0 240 130" width="240" height="130" style="display:block;overflow:visible">';
-  b += '<ellipse cx="120" cy="105" rx="120" ry="45" fill="#3a5a20"/><ellipse cx="70" cy="85" rx="60" ry="40" fill="#46692a"/><ellipse cx="170" cy="88" rx="62" ry="38" fill="#3f6224"/>';
-  for (let i = 0; i < 6; i++) b += flower(rnd(25, 215), rnd(50, 105), rnd(14, 20));
-  return b + '</svg>';
-}
+const BUSH_TOP = [43.5, 35.5, 30.0];   // posisi gambar semak
 for (let bz = -500; bz > LAST_Z - 400; bz -= 340) {
   [-1, 1].forEach(side => {
     const el = document.createElement('div');
-    el.className = 'bush'; el.innerHTML = bushSvg();
+    const v = Math.floor(Math.random() * 3);
+    el.className = 'bush'; el.innerHTML = `<img src="assets/scene/bush${v + 1}.webp" alt="" style="position:absolute;left:0;top:${BUSH_TOP[v]}px;width:240px">`;
     el.style.position = 'absolute'; el.style.left = (225 - 120) + 'px'; el.style.top = (FLOOR_Y - 115) + 'px';
     const bzz = bz + rnd(-60, 60);
     el.style.transform = `translate3d(${side * rnd(270, 330)}px, 0, ${bzz}px)`;
@@ -258,12 +187,14 @@ function setCam() {
   const sx = Math.sin(sway) * 5 * ey, sy = Math.cos(sway * .7) * 3 * ey;
   scene.style.transform = `translate3d(${sx - cam.x}px, ${y + sy}px, ${zc + cam.d}px)`;
   back.style.transform  = `translate3d(${sx - cam.x * .15}px, ${y + sy}px, ${zc + cam.d * .05}px)`;
-  gate.style.opacity = Math.max(0, Math.min(1, 1 - (cam.d - 250) / 500));   // gerbang memudar saat dilewati
+  const gop = Math.round(Math.max(0, Math.min(1, 1 - (cam.d - 250) / 500)) * 100) / 100;   // gerbang memudar saat dilewati
+  if (gop !== gate._op) { gate._op = gop; gate.style.opacity = gop; gate.style.visibility = gop ? '' : 'hidden'; }
   // isi taman: muncul pelan saat masuk, memudar saat sudah dekat/terlewati kamera
   const fin = enterT ? Math.min(1, (performance.now() - enterT) / 1400) : 0;
   for (const f of fadeables) {
     const effZ = f.z + cam.d;
-    f.el.style.opacity = fin * Math.max(0, Math.min(1, (380 - effZ) / 260));
+    const op = Math.round(fin * Math.max(0, Math.min(1, (380 - effZ) / 260)) * 100) / 100;
+    if (op !== f.op) { f.op = op; f.el.style.opacity = op; f.el.style.visibility = op ? '' : 'hidden'; }
   }
 }
 
@@ -293,7 +224,7 @@ function play() {
   clearTimeout(enterTimer); atGate = false; $('letterWrap').classList.remove('show');
   frame.classList.remove('done', 'inside', 'ending'); gate.classList.remove('open');
   $('nav').classList.remove('show'); $('start').classList.add('hide');
-  if (videoEl) videoEl.pause();
+  closeVideo(false);
   cam.d = 0; cam.x = 0; walk = null; stopIdx = -1; enterT = 0;
   p = 0; t0 = performance.now(); state = 'playing';
 }
@@ -321,9 +252,8 @@ function goTo(i, dur = 1700) {
   $('count').textContent = `${i + 1} / ${stops.length}`;
   $('prevBtn').disabled = i === 0; $('nextBtn').disabled = i === stops.length - 1;
   frame.classList.toggle('ending', s.type === 'end');
-  // video: putar saat sampai, musik dijeda
-  if (prev && prev.type === 'video' && videoEl) { videoEl.pause(); $('music').play().catch(() => {}); }
-  if (s.type === 'video' && videoEl) setTimeout(() => { if (stops[stopIdx] === s) { $('music').pause(); videoEl.play().catch(() => {}); } }, dur);
+  // di video: tampilkan tombol "Putar video" (harus diketuk, aturan HP)
+  frame.classList.toggle('at-video', s.type === 'video');
 }
 const next = () => { if (frame.classList.contains('inside')) goTo(stopIdx + 1); };
 const prev = () => { if (frame.classList.contains('inside')) goTo(stopIdx - 1); };
@@ -349,11 +279,31 @@ const params = new URLSearchParams(location.search);
 if (params.has('p')) { p = +params.get('p'); state = 'fixed'; $('start').classList.add('hide'); if (p >= 1) { state = 'done'; gate.classList.add('open'); frame.classList.add('done'); } }
 if (params.has('stop')) { p = 1; state = 'done'; $('start').classList.add('hide'); gate.classList.add('open'); frame.classList.add('done', 'inside'); enterT = 1; $('nav').classList.add('show'); goTo(+params.get('stop'), 1); }
 
+/* ---------- VIDEO layar penuh ---------- */
+function openVideo() {
+  if (!videoEl) return;
+  $('music').pause();
+  $('vidModal').classList.add('show');
+  try { videoEl.currentTime = 0; } catch (e) {}
+  videoEl.play().catch(() => {});          // dipanggil langsung dari ketukan → diizinkan HP
+}
+function closeVideo(resumeMusic = true) {
+  if (!videoEl) return;
+  videoEl.pause();
+  $('vidModal').classList.remove('show');
+  if (resumeMusic && state !== 'idle') $('music').play().catch(() => {});
+}
+$('vidCta').onclick = openVideo;
+$('vidClose').onclick = () => closeVideo();
+if (videoEl) videoEl.onended = () => closeVideo();
+
 $('openBtn').onclick = () => { $('music').play().catch(() => {}); play(); };
 $('replayBtn').onclick = play;
 function openLetter() { clearTimeout(enterTimer); $('letterWrap').classList.add('show'); }
 $('letterBtn').onclick = openLetter;
-$('closeBtn').onclick  = () => {
+const closeLetter = () => {
   $('letterWrap').classList.remove('show');
   if (atGate) { atGate = false; enterTimer = setTimeout(enter, 900); }   // kartu ditutup → baru masuk taman
 };
+$('closeBtn').onclick = closeLetter;
+$('letterWrap').onclick = e => { if (e.target.id === 'letterWrap') closeLetter(); };   // ketuk di luar kartu = tutup
